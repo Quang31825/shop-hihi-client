@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f8fafc"/>
+      <stop offset="1" stop-color="#e2e8f0"/>
+    </linearGradient>
+    <linearGradient id="mouse" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#475569"/>
+      <stop offset="1" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="450" rx="28" fill="url(#bg)"/>
+  <circle cx="470" cy="95" r="55" fill="#fff" opacity=".6"/>
+  <ellipse cx="300" cy="367" rx="139" ry="23" fill="#0f172a" opacity=".15"/>
+  <path d="M300 82c-72 0-121 53-121 133v79c0 68 48 110 121 110s121-42 121-110v-79c0-80-49-133-121-133z" fill="url(#mouse)"/>
+  <path d="M300 84v116m-120 12h240" fill="none" stroke="#94a3b8" stroke-width="5" opacity=".8"/>
+  <rect x="286" y="133" width="28" height="49" rx="14" fill="#cbd5e1"/>
+  <rect x="294" y="142" width="12" height="24" rx="6" fill="#38bdf8"/>
+  <path d="M300 238c40 0 72 26 72 59s-32 58-72 58-72-25-72-58 32-59 72-59z" fill="#334155" opacity=".6"/>
+  <path d="M300 254v84" stroke="#64748b" stroke-width="3" opacity=".7"/>
+</svg>

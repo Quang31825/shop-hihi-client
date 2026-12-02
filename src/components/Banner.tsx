@@ -3,16 +3,15 @@ export default function Banner() {
     <section className="banner">
       <div className="container banner-inner">
         <div className="banner-content">
-          <span className="banner-badge">Khuyến mãi đặc biệt</span>
+          <span className="banner-badge">MUA SẮM THẬT DỄ DÀNG</span>
           <h1 className="banner-title">
-            Chào mừng đến với <span className="highlight">ShopHIHI</span>
+            Mua sắm thật vui cùng <span className="highlight">ShopMini</span>
           </h1>
           <p className="banner-desc">
-            Khám phá các sản phẩm hot nhất với giá siêu ưu đãi dành riêng cho bạn.
-            Chất lượng đảm bảo, giao hàng nhanh chóng!
+            Thời trang, gia dụng và công nghệ yêu thích của bạn, tất cả trong một nơi.
           </p>
           <a href="#products" className="btn btn-primary">
-            Mua ngay
+            Khám phá sản phẩm <span aria-hidden="true">↓</span>
           </a>
         </div>
       </div>
