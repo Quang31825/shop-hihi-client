@@ -6,15 +6,22 @@ export type CartItem = {
 };
 
 export function addToCart(cart: CartItem[], product: Product, quantity = 1): CartItem[] {
+  if (product.stock <= 0 || !Number.isFinite(quantity) || quantity <= 0) {
+    return cart;
+  }
+  const requestedQuantity = Math.min(Math.floor(quantity), product.stock);
   const existing = cart.find((item) => item.product.id === product.id);
   if (existing) {
     return cart.map((item) =>
       item.product.id === product.id
-        ? { ...item, quantity: item.quantity + quantity }
+        ? {
+            ...item,
+            quantity: Math.min(item.quantity + requestedQuantity, product.stock),
+          }
         : item
     );
   }
-  return [...cart, { product, quantity }];
+  return [...cart, { product, quantity: requestedQuantity }];
 }
 
 export function removeFromCart(cart: CartItem[], productId: number): CartItem[] {
@@ -24,7 +31,9 @@ export function removeFromCart(cart: CartItem[], productId: number): CartItem[] 
 export function updateQuantity(cart: CartItem[], productId: number, quantity: number): CartItem[] {
   if (quantity <= 0) return removeFromCart(cart, productId);
   return cart.map((item) =>
-    item.product.id === productId ? { ...item, quantity } : item
+    item.product.id === productId
+      ? { ...item, quantity: Math.min(Math.floor(quantity), item.product.stock) }
+      : item
   );
 }
 

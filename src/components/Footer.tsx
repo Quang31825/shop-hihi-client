@@ -4,8 +4,18 @@ export default function Footer() {
   return (
     <footer id="about" className="footer">
       <div className="container footer-inner">
-        <p>© {CURRENT_YEAR} ShopHIHI · Bài tập môn Công nghệ lập trình hiện đại</p>
-        <p>Hotline: 1900 0000 · Email: hotro@shophihi.vn</p>
+        <p>Shop Hihi</p>
+        <p>© {CURRENT_YEAR} · Thời trang, gia dụng và đồ điện tử</p>
+        <p className="footer-credit">
+          Ảnh:{" "}
+          <a href="https://unsplash.com/license" target="_blank" rel="noreferrer">
+            Unsplash
+          </a>
+          {" · "}
+          <a href="https://www.pexels.com/license/" target="_blank" rel="noreferrer">
+            Pexels
+          </a>
+        </p>
       </div>
     </footer>
   );

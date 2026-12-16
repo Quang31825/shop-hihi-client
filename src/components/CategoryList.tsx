@@ -1,5 +1,7 @@
+import type { Category } from "../types/api";
+
 type Props = {
-  categories: string[];
+  categories: Category[];
   selectedCategory?: string;
   onSelectCategory?: (category: string) => void;
 };
@@ -11,16 +13,27 @@ export default function CategoryList({
 }: Props) {
   return (
     <section id="categories" className="container category-section">
-      <h2 className="section-title">Danh mục sản phẩm</h2>
+      <div className="category-heading">
+        <div>
+          <h2 className="section-title">Danh mục sản phẩm</h2>
+        </div>
+      </div>
       <div className="category-list">
+        <button
+          type="button"
+          className={`category-item ${!selectedCategory ? "active" : ""}`}
+          onClick={() => onSelectCategory?.("")}
+        >
+          Tất cả
+        </button>
         {categories.map((cat) => (
           <button
-            key={cat}
+            key={cat.id}
             type="button"
-            className={`category-item ${selectedCategory === cat ? "active" : ""}`}
-            onClick={() => onSelectCategory?.(cat)}
+            className={`category-item ${selectedCategory === String(cat.id) ? "active" : ""}`}
+            onClick={() => onSelectCategory?.(String(cat.id))}
           >
-            {cat}
+            {cat.name}
           </button>
         ))}
       </div>
