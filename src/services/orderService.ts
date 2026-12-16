@@ -13,3 +13,15 @@ export async function getOrderById(
   const response = await api.get<Order>(`/orders/${id}`, { signal });
   return response.data;
 }
+
+export type OrderSummary = {
+  id: number;
+  total: number;
+  status: string;
+  createdAt: string;
+};
+
+export async function getMyOrders(): Promise<OrderSummary[]> {
+  const response = await api.get<OrderSummary[]>("/orders/my");
+  return response.data;
+}

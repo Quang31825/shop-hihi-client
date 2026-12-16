@@ -4,6 +4,7 @@ import { Link, useNavigate } from "react-router";
 import { useCart } from "../hooks/useCart";
 import { getErrorMessage } from "../services/api";
 import { createOrder } from "../services/orderService";
+import { useAuth } from "../hooks/useAuth";
 import { formatPrice } from "../utils/format";
 
 type FormData = {
@@ -16,9 +17,10 @@ type FormErrors = Partial<Record<keyof FormData, string>>;
 
 export default function CheckoutPage() {
   const { items, total, clear } = useCart();
+  const { user } = useAuth();
   const navigate = useNavigate();
   const [form, setForm] = useState<FormData>({
-    customerName: "",
+    customerName: user?.fullName ?? "",
     phone: "",
     address: "",
   });
